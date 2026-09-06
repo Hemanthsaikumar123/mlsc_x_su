@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import ShinyText from "@/components/ShinyText";
 import { domains } from "@/data/domains";
 
 import {
@@ -73,9 +74,7 @@ export default function AboutPage() {
             More than a club.
             <br />
 
-            <span className="text-[#59C4F7]">
-              A community.
-            </span>
+            <ShinyText text="A community." speed={3} />
           </h1>
 
 

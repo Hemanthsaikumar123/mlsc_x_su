@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, Users } from "lucide-react";
+import ShinyText from "@/components/ShinyText";
 
 import { leadership, domainLeads } from "@/data/team";
 
@@ -48,9 +49,7 @@ export default function TeamPage() {
           <h1 className="text-5xl font-bold leading-[0.94] tracking-[-0.055em] md:text-7xl">
             People behind
             <br />
-            <span className="text-[#59C4F7]">
-              the community.
-            </span>
+            <ShinyText text="the community." speed={3} />
           </h1>
 
           <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 md:text-lg">

@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -8,6 +6,7 @@ import Link from "next/link";
 
 import { events } from "@/data/events";
 import EventCard from "@/components/EventCard";
+import ShinyText from "@/components/ShinyText";
 
 export default function EventsPage() {
   const upcoming = events.filter(
@@ -77,9 +76,7 @@ export default function EventsPage() {
             Learn.
             <br />
 
-            <span className="text-[#59C4F7]">
-              Build. Connect.
-            </span>
+            <ShinyText text="Build. Connect." speed={3} />
           </h1>
 
           {/* Description */}

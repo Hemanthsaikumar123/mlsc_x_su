@@ -176,25 +176,34 @@ export default async function EventPage({ params }) {
               title="Who can participate?"
             >
               <div className="grid gap-x-12 gap-y-4 sm:grid-cols-2">
-                {(event.eligibility?.length > 0 ? event.eligibility : [
+                {(Array.isArray(event.eligibility) && event.eligibility.length > 0
+                  ? event.eligibility
+                  : typeof event.eligibility === 'string' && event.eligibility.trim().length > 0
+                  ? [event.eligibility]
+                  : [
                   "Open to students of Siddhartha University.",
                   "Students interested in the topic can participate.",
                   "No prior experience is required.",
                   "Participants should register before the event."
-                ]).map((item, index) => (
-                  <div
-                    key={index}
-                    className="flex items-start gap-4 border-b border-white/[0.07] pb-4"
-                  >
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border border-[#59C4F7]/30 text-[#59C4F7]">
-                      <Check size={11} strokeWidth={2} />
-                    </span>
+                ]).map((item, index) => {
+                  const text = typeof item === 'object' && item !== null
+                    ? (item.title ? `${item.title}: ${item.description || ''}` : item.description || JSON.stringify(item))
+                    : item;
+                  return (
+                    <div
+                      key={index}
+                      className="flex items-start gap-4 border-b border-white/[0.07] pb-4"
+                    >
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border border-[#59C4F7]/30 text-[#59C4F7]">
+                        <Check size={11} strokeWidth={2} />
+                      </span>
 
-                    <p className="text-sm leading-6 text-white/75">
-                      {item}
-                    </p>
-                  </div>
-                ))}
+                      <p className="text-sm leading-6 text-white/75">
+                        {text}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </ContentSection>
           )}
@@ -218,22 +227,35 @@ export default async function EventPage({ params }) {
                   "Discovered real-world applications and industry use cases.",
                   "Built technical confidence through interactive learning."
                 ]
-              )).map((learning, index) => (
-                <div
-                  key={index}
-                  className="border border-white/[0.08] bg-white/[0.02] p-6 transition-colors hover:border-[#59C4F7]/25"
-                >
-                  <div className="flex items-start gap-4">
-                    <span className="text-[10px] font-black tracking-[0.15em] text-[#59C4F7]">
-                      0{index + 1}
-                    </span>
+              )).map((learning, index) => {
+                const isObj = typeof learning === "object" && learning !== null;
+                const title = isObj ? learning.title : null;
+                const desc = isObj ? (learning.description || learning.title) : learning;
 
-                    <p className="text-sm leading-6 text-white/75">
-                      {learning}
-                    </p>
+                return (
+                  <div
+                    key={index}
+                    className="border border-white/[0.08] bg-white/[0.02] p-6 transition-colors hover:border-[#59C4F7]/25"
+                  >
+                    <div className="flex items-start gap-4">
+                      <span className="text-[10px] font-black tracking-[0.15em] text-[#59C4F7]">
+                        0{index + 1}
+                      </span>
+
+                      <div className="space-y-1">
+                        {title && title !== desc && (
+                          <h4 className="text-sm font-semibold text-white">
+                            {title}
+                          </h4>
+                        )}
+                        <p className="text-sm leading-6 text-white/75">
+                          {desc}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </ContentSection>
 

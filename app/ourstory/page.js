@@ -5,6 +5,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, ArrowDown, Sparkles, ArrowUpRight } from "lucide-react";
+import ShinyText from "@/components/ShinyText";
 
 import { story } from "@/data/story";
 
@@ -43,9 +44,7 @@ export default function OurStoryPage() {
       From an idea
       <br />
 
-      <span className="bg-gradient-to-r from-white via-[#9DDEFF] to-[#1688F5] bg-clip-text text-transparent">
-        to a community.
-      </span>
+      <ShinyText text="to a community." speed={3} />
     </h1>
 
     <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
