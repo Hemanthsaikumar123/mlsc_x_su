@@ -111,21 +111,27 @@ export default async function EventPage({ params }) {
             </div>
 
             {/* Register */}
-            {event.status === "Upcoming" && event.registrationLink && (
-              <a
-                href={event.registrationLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-9 inline-flex items-center gap-3 bg-[#59C4F7] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.12em] text-[#02050B] transition-colors hover:bg-[#70CFFF]"
-              >
-                Register for Event
+            {event.status === "Upcoming" && (
+              event.registrationLink ? (
+                <a
+                  href={event.registrationLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-9 inline-flex items-center gap-3 bg-[#59C4F7] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.12em] text-[#02050B] transition-colors hover:bg-[#70CFFF]"
+                >
+                  Register for Event
 
-                <ArrowUpRight
-                  size={16}
-                  strokeWidth={2}
-                  className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </a>
+                  <ArrowUpRight
+                    size={16}
+                    strokeWidth={2}
+                    className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </a>
+              ) : (
+                <div className="mt-9 inline-flex items-center gap-3 border border-white/20 bg-white/[0.04] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.12em] text-white/50">
+                  <span>Registrations Opening Soon</span>
+                </div>
+              )
             )}
           </div>
 
@@ -286,7 +292,7 @@ export default async function EventPage({ params }) {
         </div>
 
         {/* ================= FINAL CTA ================= */}
-        {event.status === "Upcoming" && event.registrationLink && (
+        {event.status === "Upcoming" && (
           <section className="mt-24 border border-[#59C4F7]/20 bg-[#59C4F7]/[0.05] p-8 md:p-12">
             <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
               <div>
@@ -299,18 +305,24 @@ export default async function EventPage({ params }) {
                 </h2>
               </div>
 
-              <a
-                href={event.registrationLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex w-fit items-center gap-3 bg-[#59C4F7] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.12em] text-[#02050B] transition-colors hover:bg-[#70CFFF]"
-              >
-                Register Now
-                <ArrowUpRight
-                  size={16}
-                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </a>
+              {event.registrationLink ? (
+                <a
+                  href={event.registrationLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex w-fit items-center gap-3 bg-[#59C4F7] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.12em] text-[#02050B] transition-colors hover:bg-[#70CFFF]"
+                >
+                  Register Now
+                  <ArrowUpRight
+                    size={16}
+                    className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </a>
+              ) : (
+                <div className="inline-flex w-fit items-center gap-3 border border-white/20 bg-white/[0.04] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.12em] text-white/50">
+                  <span>Registrations Opening Soon</span>
+                </div>
+              )}
             </div>
           </section>
         )}

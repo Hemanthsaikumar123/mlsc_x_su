@@ -28,7 +28,7 @@ export const events = [
     ],
     "image": null,
     "gallery": [],
-    "registrationLink": ""
+    "registrationLink": "https://forms.gle/sample-registration"
   },
   {
     "id": 7,
