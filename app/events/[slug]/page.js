@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { events } from "@/data/events";
+import ZoomableImage from "@/components/ZoomableImage";
 
 export function generateStaticParams() {
   return events.map((event) => ({
@@ -130,15 +131,15 @@ export default async function EventPage({ params }) {
 
           {/* RIGHT — POSTER */}
           <div className="lg:pt-3">
-            <div className="overflow-hidden border border-white/[0.10] bg-[#071321]">
+            <div className="overflow-hidden border border-white/[0.10] bg-[#071321] flex justify-center items-center">
               {event.image ? (
-                <img
+                <ZoomableImage
                   src={event.image}
                   alt={event.title}
-                  className="aspect-[4/3] w-full object-cover"
+                  className="w-full h-auto object-contain"
                 />
               ) : (
-                <div className="flex aspect-[4/3] items-center justify-center">
+                <div className="flex aspect-[4/3] w-full items-center justify-center">
                   <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/20">
                     MLSC × SU
                   </span>
@@ -249,7 +250,7 @@ export default async function EventPage({ params }) {
                     key={index} 
                     className="overflow-hidden border border-white/[0.08] bg-[#071321] aspect-[4/3]"
                   >
-                    <img
+                    <ZoomableImage
                       src={imgUrl}
                       alt={`${event.title} - Image ${index + 1}`}
                       className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
