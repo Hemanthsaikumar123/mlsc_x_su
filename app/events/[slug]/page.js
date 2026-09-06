@@ -157,27 +157,30 @@ export default async function EventPage({ params }) {
         <div className="mt-28 border-t border-white/[0.08]">
 
           {/* ABOUT */}
-          {event.about && (
-            <ContentSection
-              number="01"
-              label="About the Event"
-              title="Why this event?"
-            >
-              <p className="max-w-3xl text-base leading-8 text-white/75">
-                {event.about}
-              </p>
-            </ContentSection>
-          )}
+          <ContentSection
+            number="01"
+            label="About the Event"
+            title="Why this event?"
+          >
+            <p className="max-w-3xl text-base leading-8 text-white/75">
+              {event.about || event.description || "An immersive session bringing curious minds together to learn, build, and connect."}
+            </p>
+          </ContentSection>
 
           {/* ELIGIBILITY */}
-          {event.eligibility?.length > 0 && (
+          {event.status === "Upcoming" && (
             <ContentSection
               number="02"
               label="Eligibility"
               title="Who can participate?"
             >
               <div className="grid gap-x-12 gap-y-4 sm:grid-cols-2">
-                {event.eligibility.map((item, index) => (
+                {(event.eligibility?.length > 0 ? event.eligibility : [
+                  "Open to students of Siddhartha University.",
+                  "Students interested in the topic can participate.",
+                  "No prior experience is required.",
+                  "Participants should register before the event."
+                ]).map((item, index) => (
                   <div
                     key={index}
                     className="flex items-start gap-4 border-b border-white/[0.07] pb-4"
@@ -196,34 +199,66 @@ export default async function EventPage({ params }) {
           )}
 
           {/* LEARNINGS */}
-          {event.learnings?.length > 0 && (
-            <ContentSection
-              number="03"
-              label="What You'll Learn"
-              title="Take something with you."
-            >
-              <div className="grid gap-4 md:grid-cols-2">
-                {event.learnings.map((learning, index) => (
-                  <div
-                    key={index}
-                    className="border border-white/[0.08] bg-white/[0.02] p-6 transition-colors hover:border-[#59C4F7]/25"
-                  >
-                    <div className="flex items-start gap-4">
-                      <span className="text-[10px] font-black tracking-[0.15em] text-[#59C4F7]">
-                        0{index + 1}
-                      </span>
+          <ContentSection
+            number={event.status === "Upcoming" ? "03" : "02"}
+            label={event.status === "Upcoming" ? "What You'll Learn" : "What We Covered"}
+            title={event.status === "Upcoming" ? "Take something with you." : "Key takeaways."}
+          >
+            <div className="grid gap-4 md:grid-cols-2">
+              {(event.learnings?.length > 0 ? event.learnings : (
+                event.status === "Upcoming" ? [
+                  "Understand the fundamentals of the topic.",
+                  "Gain practical exposure through hands-on activities.",
+                  "Learn how the concepts are used in real-world projects.",
+                  "Build confidence by applying what you learn."
+                ] : [
+                  "Explored foundational concepts and modern technologies.",
+                  "Engaged in hands-on problem solving and activities.",
+                  "Discovered real-world applications and industry use cases.",
+                  "Built technical confidence through interactive learning."
+                ]
+              )).map((learning, index) => (
+                <div
+                  key={index}
+                  className="border border-white/[0.08] bg-white/[0.02] p-6 transition-colors hover:border-[#59C4F7]/25"
+                >
+                  <div className="flex items-start gap-4">
+                    <span className="text-[10px] font-black tracking-[0.15em] text-[#59C4F7]">
+                      0{index + 1}
+                    </span>
 
-                      <p className="text-sm leading-6 text-white/75">
-                        {learning}
-                      </p>
-                    </div>
+                    <p className="text-sm leading-6 text-white/75">
+                      {learning}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </ContentSection>
+
+          {/* GALLERY */}
+          {event.gallery?.length > 0 && (
+            <ContentSection
+              number={event.status === "Upcoming" ? "04" : "03"}
+              label="Event Gallery"
+              title="Memories from the event."
+            >
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {event.gallery.map((imgUrl, index) => (
+                  <div 
+                    key={index} 
+                    className="overflow-hidden border border-white/[0.08] bg-[#071321] aspect-[4/3]"
+                  >
+                    <img
+                      src={imgUrl}
+                      alt={`${event.title} - Image ${index + 1}`}
+                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                    />
                   </div>
                 ))}
               </div>
             </ContentSection>
           )}
-
-          {/* WHAT TO EXPECT */}
           
         </div>
 

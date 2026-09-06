@@ -290,25 +290,28 @@ export default function EventCard({ event }) {
                   </span>
                 </>
               ) : (
-                <span className="text-[9px] font-black uppercase tracking-[0.18em] text-black">
-                  Event Archive
-                </span>
+                <>
+                  <span className="text-[9px] font-black uppercase tracking-[0.18em] text-black">
+                    View Archive
+                  </span>
+
+                  <span className="flex h-10 w-10 items-center justify-center border border-black/20 transition-colors duration-300 group-hover:bg-[#02050B] group-hover:text-[#59C4F7]">
+                    <ArrowUpRight size={17} strokeWidth={2} />
+                  </span>
+                </>
               )}
             </div>
           </div>
         </div>
       {/* ...your existing card content... */}
     </div>
-);
-  return event.status === "Upcoming" ? (
-      <article className="px-1 py-3 md:px-3 md:py-4">
-        <Link href={`/events/${event.slug}`}>
-          {cardContent}
-        </Link>
-      </article>
-    ) : (
-      <article className="px-1 py-3 md:px-3 md:py-4">
+  );
+
+  return (
+    <article className="px-1 py-3 md:px-3 md:py-4">
+      <Link href={`/events/${event.slug}`}>
         {cardContent}
-      </article>
-    );
+      </Link>
+    </article>
+  );
 }
