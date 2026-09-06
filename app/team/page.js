@@ -18,13 +18,7 @@ export default function TeamPage() {
 
         <Link
           href="/"
-          className="
-            mb-12 inline-flex items-center gap-2
-            text-[10px] font-semibold uppercase tracking-[0.18em]
-            text-white/85
-            transition-colors duration-200
-            hover:text-[#59C4F7]
-          "
+          className="mb-12 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/85 transition-colors duration-200 hover:text-[#59C4F7]"
         >
           <ArrowLeft size={14} strokeWidth={1.7} />
           Back home

@@ -13,7 +13,7 @@ export const testimonials = [
   },
   {
     quote:
-      "Being part of MLSC helped me discover areas of technology I had never explored before.",
+      "I believe it was fate that brought me here, giving me the opportunity to organize these events, meet incredible people, and create memories that I will cherish forever.",
     name: "Nithin",
     role: "MLSC Member",
   },

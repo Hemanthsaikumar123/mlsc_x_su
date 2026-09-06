@@ -15,9 +15,9 @@ export default function OurStoryPage() {
       <section className="mx-auto max-w-7xl px-5 pb-20 pt-36 md:px-8 md:pt-44">
   <Link
     href="/"
-    className="mb-12 inline-flex items-center gap-2 text-xs text-white/85 transition hover:text-white"
+    className="mb-12 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/85 transition-colors duration-200 hover:text-[#59C4F7]"
   >
-    <ArrowLeft size={14} />
+    <ArrowLeft size={14} strokeWidth={1.7} />
     Back home
   </Link>
 
