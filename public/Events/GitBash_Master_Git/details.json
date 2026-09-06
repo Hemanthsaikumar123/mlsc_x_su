@@ -1,0 +1,18 @@
+{
+  "title": "GitBash – Master Git & GitHub!",
+  "category": "Technical Workshop",
+  "date": "2026-03-22",
+  "time": "4:00 PM – 5:00 PM",
+  "location": "Online (Cisco Webex)",
+  "status": "Completed",
+  "description": "An interactive technical workshop organized by the Microsoft Learn Student Chapter (MLSC) SAHE to introduce first-year students to Git and GitHub. The session provided practical exposure to version control, repository management, GitHub workflows, branching, pull requests, collaborative development, and the GitHub Student Developer Pack.",
+  "tags": [
+    "Git",
+    "GitHub",
+    "Version Control",
+    "GitBash",
+    "GitHub Flow",
+    "Open Source",
+    "Developer Tools"
+  ]
+}

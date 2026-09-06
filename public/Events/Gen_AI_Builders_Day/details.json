@@ -1,0 +1,19 @@
+{
+  "title": "GEN AI BUILDERS DAY",
+  "category": "Technical Workshop",
+  "date": "2026-03-24",
+  "time": "9:30 AM – 4:30 PM",
+  "location": "IT Seminar Hall, Siddhartha Academy of Higher Education (SAHE)",
+  "status": "Completed",
+  "description": "A one-day hands-on workshop introducing students to Generative AI, prompt engineering, GPT-based applications, Retrieval-Augmented Generation (RAG), AI development tools, and autonomous AI agents. The session combined theoretical concepts with practical labs using Visual Studio Code, GitHub, Microsoft Azure, and the AI Toolkit.",
+  "tags": [
+    "Generative AI",
+    "Prompt Engineering",
+    "GPT",
+    "RAG",
+    "Microsoft Azure",
+    "GitHub",
+    "AI Agents",
+    "AI Toolkit"
+  ]
+}

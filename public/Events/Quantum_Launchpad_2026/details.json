@@ -1,0 +1,19 @@
+{
+  "title": "Quantum Launchpad 2026",
+  "category": "Technical Workshop",
+  "date": "2026-01-22",
+  "time": "9:30 AM – 4:30 PM",
+  "location": "CSE Seminar Hall-1, Siddhartha Academy of Higher Education",
+  "status": "Completed",
+  "description": "Quantum Launchpad 2026 was a technical workshop designed to introduce students to the fundamentals of Quantum Computing and emerging quantum technologies. The event combined theoretical sessions on quantum mechanics, qubits, superposition, entanglement, quantum circuits, linear algebra, and quantum algorithms with hands-on experimentation using real IBM Quantum hardware.",
+  "tags": [
+    "Quantum Computing",
+    "Quantum Technology",
+    "Qubits",
+    "Quantum Circuits",
+    "IBM Quantum",
+    "Quantum Algorithms",
+    "Linear Algebra",
+    "Emerging Technologies"
+  ]
+}
