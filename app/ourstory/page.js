@@ -28,10 +28,14 @@ export default function OurStoryPage() {
     className="max-w-3xl"
   >
     <div className="mb-6 flex items-center gap-3">
-      <Sparkles size={15} className="text-[#50BFFF]" />
+      <Sparkles
+        size={15}
+        strokeWidth={1.7}
+        className="text-[#59C4F7]"
+      />
 
-      <span className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#50BFFF]">
-        Our Story
+      <span className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#59C4F7]">
+        MLSC × SU · Our Story
       </span>
     </div>
 
@@ -79,7 +83,7 @@ export default function OurStoryPage() {
       <section className="mx-auto max-w-7xl px-5 py-28 md:px-8">
         <div className="grid gap-12 md:grid-cols-[0.7fr_1.3fr] md:gap-20">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#50BFFF]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#59C4F7]">
               Today
             </p>
           </div>
@@ -87,7 +91,7 @@ export default function OurStoryPage() {
           <div>
             <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
               The story is still
-              <span className="text-[#50BFFF]"> being written.</span>
+              <span className="text-[#59C4F7]"> being written.</span>
             </h2>
 
             <p className="mt-7 max-w-2xl text-base leading-8 text-white/75">
@@ -113,14 +117,14 @@ export default function OurStoryPage() {
       {/* FUTURE */}
       {/* <section className="border-y border-white/[0.06] bg-[#030b19]/40">
         <div className="mx-auto max-w-5xl px-5 py-28 text-center md:px-8">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#50BFFF]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#59C4F7]">
             What's next?
           </p>
 
           <h2 className="mt-6 text-4xl font-bold tracking-tight md:text-6xl">
             The next chapter
             <br />
-            belongs to <span className="text-[#50BFFF]">you.</span>
+            belongs to <span className="text-[#59C4F7]">you.</span>
           </h2>
 
           <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-white/35">
@@ -161,7 +165,7 @@ function StoryItem({ item, index }) {
 
         <div className="relative flex justify-center">
           <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#1688F5]/30 bg-[#061326] shadow-[0_0_25px_rgba(8,117,225,0.15)]">
-            <div className="h-2 w-2 rounded-full bg-[#50BFFF] shadow-[0_0_10px_#50BFFF]" />
+            <div className="h-2 w-2 rounded-full bg-[#59C4F7] shadow-[0_0_10px_#59C4F7]" />
           </div>
         </div>
 
@@ -173,7 +177,7 @@ function StoryItem({ item, index }) {
       {/* Mobile */}
       <div className="relative pl-14 md:hidden">
         <div className="absolute left-0 top-0 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#1688F5]/30 bg-[#061326]">
-          <div className="h-2 w-2 rounded-full bg-[#50BFFF]" />
+          <div className="h-2 w-2 rounded-full bg-[#59C4F7]" />
         </div>
 
         <StoryContent item={item} />
@@ -189,7 +193,7 @@ function StoryContent({ item }) {
         {item.year}
       </span>
 
-      <p className="mt-4 text-[9px] font-semibold uppercase tracking-[0.25em] text-[#50BFFF]">
+      <p className="mt-4 text-[9px] font-semibold uppercase tracking-[0.25em] text-[#59C4F7]">
         {item.highlight}
       </p>
 

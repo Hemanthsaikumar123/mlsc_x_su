@@ -13,13 +13,13 @@ export const testimonials = [
   },
   {
     quote:
-      "I believe it was fate that brought me here, giving me the opportunity to organize these events, meet incredible people, and create memories that I will cherish forever.",
+      "I believe it's fate that brought me here and made me organize all these events and make these wonderful memories.",
     name: "Nithin",
     role: "MLSC Member",
   },
     {
     quote:
-      "Being part of MLSC helped me gain lot of practical expreience and knowledge in the field of technology.",
+      "Being part of MLSC helped me gain a lot of practical experience and knowledge in the field of technology.",
     name: "Premchand",
     role: "MLSC Member",
   },

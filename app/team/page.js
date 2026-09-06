@@ -34,7 +34,6 @@ export default function TeamPage() {
           className="max-w-4xl"
         >
           <div className="mb-6 flex items-center gap-3">
-
             <Users
               size={15}
               strokeWidth={1.7}
@@ -44,7 +43,6 @@ export default function TeamPage() {
             <span className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#59C4F7]">
               MLSC × SU · Team
             </span>
-
           </div>
 
           <h1 className="text-5xl font-bold leading-[0.94] tracking-[-0.055em] md:text-7xl">

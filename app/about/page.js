@@ -56,7 +56,7 @@ export default function AboutPage() {
           }}
         >
 
-          <div className="flex items-center gap-3">
+          <div className="mb-6 flex items-center gap-3">
             <BookOpen
               size={15}
               strokeWidth={1.7}
@@ -64,7 +64,7 @@ export default function AboutPage() {
             />
 
             <span className="text-[10px] font-semibold uppercase tracking-[0.35em] text-[#59C4F7]">
-              About MLSC × SU
+              MLSC × SU · About
             </span>
           </div>
 
