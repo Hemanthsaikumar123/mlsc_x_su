@@ -10,6 +10,7 @@ import {
   CalendarDays,
   Users,
   Clock3,
+  BookOpen,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
@@ -40,6 +41,12 @@ const links = [
     href: "/ourstory",
     icon: Clock3,
   },
+  {
+    name: "HandBook",
+    href: "https://app.notion.com/p/Microsoft-Student-Ambassador-MLSA-Contributor-ID-Paths-Guide-3dbd5130d63481eba3d7ef27a707f8ba",
+    icon: BookOpen,
+    external: true,
+  },
 ];
 
 export default function Navbar() {
@@ -47,6 +54,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const isActive = (href) => {
+    if (href.startsWith("http")) return false;
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };
@@ -120,34 +128,55 @@ export default function Navbar() {
             {links.map((link) => {
               const active = isActive(link.href);
               const Icon = link.icon;
+              const content = (
+                <>
+                  <Icon
+                    size={16}
+                    strokeWidth={1.7}
+                    className={
+                      active
+                        ? "bg-[#0D1D30] text-blue-500"
+                        : "text-white/55 hover:text-white"
+                    }
+                  />
+
+                  <span>{link.name}</span>
+                </>
+              );
+
+              const className = `
+                flex items-center gap-2
+                text-[13px] font-medium
+                tracking-[-0.01em]
+                transition-colors duration-200
+                ${
+                  active
+                    ? "text-blue-500"
+                    : "text-white/55 hover:text-white"
+                }
+              `;
+
+              if (link.external) {
+                return (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={className}
+                  >
+                    {content}
+                  </a>
+                );
+              }
 
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`
-                    flex items-center gap-2
-                    text-[13px] font-medium
-                    tracking-[-0.01em]
-                    transition-colors duration-200
-                    ${
-                      active
-                        ? "text-blue-500"
-                        : "text-white/55 hover:text-white"
-                    }
-                  `}
+                  className={className}
                 >
-                  <Icon
-                    size={16}
-                    strokeWidth={1.7}
-                    className={
-                    active
-                      ? "bg-[#0D1D30] text-blue-500"
-                      : "text-white/55 hover:text-white"
-                    }
-                  />
-
-                  <span>{link.name}</span>
+                  {content}
                 </Link>
               );
             })}
@@ -235,24 +264,8 @@ export default function Navbar() {
               {links.map((link) => {
                 const active = isActive(link.href);
                 const Icon = link.icon;
-
-                return (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className={`
-                      flex items-center gap-3
-                      px-4 py-3.5
-                      text-[14px] font-medium
-                      transition-colors duration-200
-                      ${
-                        active
-                          ? "text-[#59C4F7]"
-                          : "text-white/60 hover:text-white"
-                      }
-                    `}
-                  >
+                const content = (
+                  <>
                     <Icon
                       size={17}
                       strokeWidth={1.7}
@@ -264,6 +277,44 @@ export default function Navbar() {
                     />
 
                     <span>{link.name}</span>
+                  </>
+                );
+
+                const className = `
+                  flex items-center gap-3
+                  px-4 py-3.5
+                  text-[14px] font-medium
+                  transition-colors duration-200
+                  ${
+                    active
+                      ? "text-[#59C4F7]"
+                      : "text-white/60 hover:text-white"
+                  }
+                `;
+
+                if (link.external) {
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setOpen(false)}
+                      className={className}
+                    >
+                      {content}
+                    </a>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className={className}
+                  >
+                    {content}
                   </Link>
                 );
               })}

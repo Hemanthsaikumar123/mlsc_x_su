@@ -485,7 +485,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.75, duration: 0.7 }}
-              className="mt-9"
+              className="mt-9 flex flex-wrap items-center gap-4"
             >
               <a
                 href="/events"
@@ -508,6 +508,42 @@ export default function Hero() {
               >
                 <span className="text-[11px] font-black uppercase tracking-[0.16em]">
                   Explore Events
+                </span>
+
+                <ArrowRight
+                  size={16}
+                  strokeWidth={2}
+                  className="
+                    transition-transform
+                    duration-300
+                    group-hover:translate-x-1
+                  "
+                />
+              </a>
+
+              <a
+                href="https://forms.cloud.microsoft/r/snHRKeQ0jj"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  group
+                  inline-flex
+                  items-center
+                  gap-4
+                  border
+                  border-[#59C4F7]/60
+                  bg-[#59C4F7]
+                  px-6
+                  py-3.5
+                  text-[#02050B]
+                  transition-all
+                  duration-300
+                  hover:border-[#8DDEFF]
+                  hover:bg-[#7AD4FA]
+                "
+              >
+                <span className="text-[11px] font-black uppercase tracking-[0.16em]">
+                  Join MLSC Community
                 </span>
 
                 <ArrowRight
