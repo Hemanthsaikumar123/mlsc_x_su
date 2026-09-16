@@ -1,36 +1,5 @@
 export const events = [
   {
-    "id": 3,
-    "slug": "dummy-upcoming-event",
-    "title": "Future Tech Summit",
-    "category": "SUMMIT",
-    "status": "Upcoming",
-    "date": "2026-12-15",
-    "time": "10:00 AM - 4:00 PM",
-    "location": "Main Auditorium",
-    "description": "",
-    "tags": [
-      "AI",
-      "Web3",
-      "Cloud"
-    ],
-    "about": "",
-    "eligibility": "Open to all students.",
-    "learnings": [
-      {
-        "title": "Future trends in AI",
-        "description": "Understand how LLMs will evolve."
-      },
-      {
-        "title": "Building for Scale",
-        "description": "Learn system design basics."
-      }
-    ],
-    "image": null,
-    "gallery": [],
-    "registrationLink": "https://forms.gle/sample-registration"
-  },
-  {
     "id": 7,
     "slug": "vibe-coding-with-copilot-2026",
     "title": "Vibe Coding with Copilot 2026",
