@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 
-export default function ZoomableImage({ src, alt, className }) {
+export default function ZoomableImage({ src, alt, className, onError }) {
   const [isZoomed, setIsZoomed] = useState(false);
 
   return (
@@ -13,6 +13,7 @@ export default function ZoomableImage({ src, alt, className }) {
         alt={alt}
         className={`cursor-zoom-in ${className}`}
         onClick={() => setIsZoomed(true)}
+        onError={onError}
       />
 
       {isZoomed && (

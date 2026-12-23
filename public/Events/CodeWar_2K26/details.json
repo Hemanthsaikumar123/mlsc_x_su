@@ -1,0 +1,21 @@
+{
+  "title": "CodeWar-2K26",
+  "theme": "Battle of Logic",
+  "category": "Competitive Programming",
+  "date": "2026-10-01",
+  "time": "9:30 AM – 4:20 PM",
+  "location": "CSE Seminar Hall – 2, Siddhartha Academy of Higher Education, Vijayawada",
+  "status": "Completed",
+  "participants": "150+ students",
+  "totalMarks": 175,
+  "description": "CodeWar-2K26 was a competitive programming event organized by the Microsoft Learn Student Chapter (MLSC) in association with the Department of Computer Science and Engineering at Siddhartha Academy of Higher Education. Conducted under the theme \"Battle of Logic\", it challenged 150+ students across three progressive rounds—MCQ Challenge, Debugging Challenge, and Coding Challenge—worth 175 total marks.",
+  "tags": [
+    "Competitive Programming",
+    "Battle of Logic",
+    "Debugging",
+    "Algorithms",
+    "MCQ Challenge",
+    "Java",
+    "Problem Solving"
+  ]
+}
