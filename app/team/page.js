@@ -1,13 +1,25 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { ArrowLeft, Users } from "lucide-react";
+import { ArrowLeft, History, User, Users } from "lucide-react";
 import ShinyText from "@/components/ShinyText";
 
-import { leadership, domainLeads } from "@/data/team";
+import {
+  DEFAULT_TEAM_YEAR,
+  facultyCoordinator,
+  teamByYear,
+  teamYears,
+} from "@/data/team";
 
 export default function TeamPage() {
+  const [selectedYear, setSelectedYear] = useState(DEFAULT_TEAM_YEAR);
+
+  const activeTeam = teamByYear[selectedYear] || teamByYear[DEFAULT_TEAM_YEAR];
+  const isCurrentBatch = activeTeam.isCurrent;
+  const { leadership, domainLeads } = activeTeam;
+
   return (
     <main className="relative min-h-screen text-white">
 
@@ -15,7 +27,7 @@ export default function TeamPage() {
           PAGE INTRO
       ========================================================= */}
 
-      <section className="mx-auto max-w-7xl px-5 pb-20 pt-36 md:px-8 md:pt-44">
+      <section className="mx-auto max-w-7xl px-5 pb-16 pt-36 md:px-8 md:pb-20 md:pt-44">
 
         <Link
           href="/"
@@ -59,11 +71,81 @@ export default function TeamPage() {
 
         </motion.header>
 
+        {/* =======================================================
+            COMPACT YEAR SELECTOR (PAST MEMBERS)
+        ======================================================= */}
+
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            className="flex flex-wrap items-center gap-3"
+            role="group"
+            aria-label="Past Members academic year selector"
+          >
+            <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.25em] text-white/60">
+              <History
+                size={13}
+                strokeWidth={1.8}
+                className="text-[#59C4F7]"
+              />
+              <span>Past Members</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {teamYears.map((yearOption) => {
+                const isSelected = selectedYear === yearOption.id;
+
+                return (
+                  <button
+                    key={yearOption.id}
+                    type="button"
+                    onClick={() => setSelectedYear(yearOption.id)}
+                    aria-pressed={isSelected}
+                    className={`
+                      inline-flex items-center gap-2
+                      border px-3.5 py-2
+                      text-[10px] font-black uppercase tracking-[0.16em]
+                      transition-colors duration-200
+                      ${
+                        isSelected
+                          ? "border-[#59C4F7] bg-[#59C4F7] text-[#02050B]"
+                          : "border-white/[0.12] bg-[#07111D]/80 text-white/70 hover:border-[#59C4F7]/45 hover:text-white"
+                      }
+                    `}
+                  >
+                    <span>{yearOption.label}</span>
+                    <span
+                      className={`text-[8px] font-bold tracking-[0.14em] ${
+                        isSelected ? "text-[#02050B]/75" : "text-white/40"
+                      }`}
+                    >
+                      {yearOption.shortStatus}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            aria-live="polite"
+            className="flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.22em] text-white/60"
+          >
+            <span
+              className={`h-1.5 w-1.5 ${
+                isCurrentBatch ? "bg-[#59C4F7]" : "bg-white/40"
+              }`}
+            />
+            <span className="text-[#59C4F7]">{activeTeam.label}</span>
+            <span className="text-white/30">·</span>
+            <span>{activeTeam.status}</span>
+          </div>
+        </div>
+
       </section>
 
 
       {/* =========================================================
-          01 — FACULTY COORDINATOR
+          01 — FACULTY COORDINATOR (PERSISTENT ACROSS ALL YEARS)
       ========================================================= */}
 
       <section className="border-y border-white/[0.08]">
@@ -78,7 +160,7 @@ export default function TeamPage() {
           <div className="mt-10 flex justify-center">
 
             <FacultyCard
-              person={leadership.facultyCoordinator}
+              person={facultyCoordinator}
             />
 
           </div>
@@ -89,114 +171,142 @@ export default function TeamPage() {
 
 
       {/* =========================================================
-          02 — LEADERSHIP
+          YEAR-SWITCHED TEAM SECTIONS
       ========================================================= */}
 
-      <section>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={selectedYear}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{
+            duration: 0.28,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
 
-        <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+          {/* =====================================================
+              02 — LEADERSHIP
+          ===================================================== */}
 
-          <SectionHeading
-            number="02"
-            title="Leadership"
-          />
+          <section>
 
-          <p className="mt-6 max-w-2xl text-sm leading-7 text-white/75">
-            The student leadership team responsible for coordinating
-            the community and bringing different domains together.
-          </p>
+            <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <SectionHeading
+                  number="02"
+                  title="Leadership"
+                />
+
+                <span className="text-[9px] font-bold uppercase tracking-[0.24em] text-white/45">
+                  {activeTeam.label} · {activeTeam.status}
+                </span>
+              </div>
+
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-white/75">
+                The student leadership team responsible for coordinating
+                the community and bringing different domains together.
+              </p>
+
+
+              {/* =================================================
+                  CHAIRS
+              ================================================= */}
+
+              <div className="mt-10 flex flex-wrap justify-center gap-5">
+
+                {leadership.chairs.map((person, index) => (
+                  <LeadershipCard
+                    key={person.id || index}
+                    person={person}
+                    featured
+                    useEnhancedCard={isCurrentBatch}
+                  />
+                ))}
+
+              </div>
+
+
+              {/* CONNECTOR */}
+
+              <div className="relative mx-auto h-12 w-px bg-white/[0.10]">
+
+                <span
+                  className="
+                    absolute bottom-0 left-1/2
+                    h-2 w-2
+                    -translate-x-1/2
+                    bg-[#59C4F7]
+                  "
+                />
+
+              </div>
+
+
+              {/* =================================================
+                  VICE CHAIRS
+              ================================================= */}
+
+              <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-4">
+
+                {leadership.viceChairs.map((person, index) => (
+                  <LeadershipCard
+                    key={person.id || index}
+                    person={person}
+                    useEnhancedCard={isCurrentBatch}
+                  />
+                ))}
+
+              </div>
+
+            </div>
+
+          </section>
 
 
           {/* =====================================================
-              CHAIRS
+              03 — DOMAIN LEADERSHIP
           ===================================================== */}
 
-          <div className="mt-10 flex flex-wrap justify-center gap-5">
+          <section className="border-y border-white/[0.08]">
 
-            {leadership.chairs.map((person, index) => (
-              <LeadershipCard
-                key={person.id || index}
-                person={person}
-                featured
+            <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-28">
+
+              <SectionHeading
+                number="03"
+                title="Domain Leadership"
               />
-            ))}
 
-          </div>
-
-
-          {/* CONNECTOR */}
-
-          <div className="relative mx-auto h-12 w-px bg-white/[0.10]">
-
-            <span
-              className="
-                absolute bottom-0 left-1/2
-                h-2 w-2
-                -translate-x-1/2
-                bg-[#59C4F7]
-              "
-            />
-
-          </div>
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-white/75">
+                {isCurrentBatch ? "Eight domains." : "Seven domains."} One community. Each domain is driven by
+                student leaders who create experiences, projects and
+                opportunities for the community.
+              </p>
 
 
-          {/* =====================================================
-              VICE CHAIRS
-          ===================================================== */}
+              {/* DOMAIN LIST */}
 
-          <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-4">
+              <div className="mx-auto mt-12 max-w-[1080px] space-y-6">
 
-            {leadership.viceChairs.map((person, index) => (
-              <LeadershipCard
-                key={person.id || index}
-                person={person}
-              />
-            ))}
+                {domainLeads.map((domain, index) => (
+                  <DomainTeam
+                    key={domain.id || index}
+                    domain={domain}
+                    index={index}
+                    useEnhancedCard={isCurrentBatch}
+                  />
+                ))}
 
-          </div>
+              </div>
 
-        </div>
+            </div>
 
-      </section>
+          </section>
 
-
-      {/* =========================================================
-          03 — DOMAIN LEADERSHIP
-      ========================================================= */}
-
-      <section className="border-y border-white/[0.08]">
-
-        <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-28">
-
-          <SectionHeading
-            number="03"
-            title="Domain Leadership"
-          />
-
-          <p className="mt-6 max-w-2xl text-sm leading-7 text-white/75">
-            Seven domains. One community. Each domain is driven by
-            student leaders who create experiences, projects and
-            opportunities for the community.
-          </p>
-
-
-          {/* DOMAIN LIST */}
-
-          <div className="mx-auto mt-12 max-w-[1080px] space-y-6">
-
-            {domainLeads.map((domain, index) => (
-              <DomainTeam
-                key={domain.id || index}
-                domain={domain}
-                index={index}
-              />
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
+        </motion.div>
+      </AnimatePresence>
 
 
       {/* =========================================================
@@ -235,6 +345,126 @@ export default function TeamPage() {
       </section>
 
     </main>
+  );
+}
+
+
+/* =============================================================
+   ROLE BADGE
+============================================================= */
+
+const ROLE_BADGE_STYLES = {
+  Chair:
+    "border-[#59C4F7]/55 bg-[#59C4F7]/15 text-[#7DD3FC]",
+  "Vice Chair":
+    "border-[#3E7BFA]/55 bg-[#3E7BFA]/15 text-[#93C5FD]",
+  Lead:
+    "border-[#59C4F7]/30 bg-[#59C4F7]/[0.07] text-[#59C4F7]",
+  "Co Lead":
+    "border-white/15 bg-white/[0.04] text-white/65",
+  "Co-Lead":
+    "border-white/15 bg-white/[0.04] text-white/65",
+};
+
+function RoleBadge({ role, legacy = false, isDomain = false }) {
+  if (legacy) {
+    if (isDomain) {
+      return (
+        <span
+          className={`
+            text-[7px]
+            font-black
+            uppercase
+            tracking-[0.2em]
+            ${role === "Lead" ? "text-[#59C4F7]" : "text-white/25"}
+          `}
+        >
+          {role}
+        </span>
+      );
+    }
+
+    return (
+      <span className="text-[8px] font-black uppercase tracking-[0.22em] text-[#59C4F7]">
+        {role}
+      </span>
+    );
+  }
+
+  const tone =
+    ROLE_BADGE_STYLES[role] || ROLE_BADGE_STYLES["Co Lead"];
+
+  return (
+    <span
+      className={`
+        inline-flex w-fit items-center
+        border px-2 py-0.5
+        text-[8px] font-black uppercase tracking-[0.18em]
+        leading-tight sm:text-[9px]
+        ${tone}
+      `}
+    >
+      {role}
+    </span>
+  );
+}
+
+
+/* =============================================================
+   MEMBER IMAGE / FALLBACK PLACEHOLDER
+============================================================= */
+
+function getInitials(name = "") {
+  const parts = name
+    .replace(/\./g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if (parts.length === 0) return "?";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function MemberImage({ src, alt, transitionClass = "duration-500" }) {
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt={alt}
+        className={`
+          h-full
+          w-full
+          object-cover
+          transition-transform
+          ${transitionClass}
+          group-hover:scale-[1.025]
+        `}
+      />
+    );
+  }
+
+  return (
+    <div
+      role="img"
+      aria-label={`${alt} — profile photo unavailable`}
+      className="
+        relative flex h-full w-full flex-col
+        items-center justify-center gap-2
+        bg-[radial-gradient(circle_at_50%_30%,rgba(89,196,247,0.12),rgba(7,17,29,0.95)_70%)]
+        text-center
+      "
+    >
+      <div className="flex h-14 w-14 items-center justify-center border border-[#59C4F7]/25 bg-[#050C16]/80">
+        <span className="text-sm font-black tracking-[0.12em] text-[#59C4F7]/80">
+          {getInitials(alt)}
+        </span>
+      </div>
+
+      <span className="inline-flex items-center gap-1 text-[8px] font-bold uppercase tracking-[0.2em] text-white/30">
+        <User size={10} strokeWidth={1.7} />
+        Photo soon
+      </span>
+    </div>
   );
 }
 
@@ -286,17 +516,10 @@ function FacultyCard({ person }) {
 
       <div className="aspect-[4/4.3] overflow-hidden bg-[#0B1724]">
 
-        <img
+        <MemberImage
           src={person.image}
           alt={person.name}
-          className="
-            h-full
-            w-full
-            object-cover
-            transition-transform
-            duration-700
-            group-hover:scale-[1.025]
-          "
+          transitionClass="duration-700"
         />
 
       </div>
@@ -328,7 +551,7 @@ function FacultyCard({ person }) {
    LEADERSHIP CARD
 ============================================================= */
 
-function LeadershipCard({ person, featured = false }) {
+function LeadershipCard({ person, featured = false, useEnhancedCard = false }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 18 }}
@@ -357,26 +580,16 @@ function LeadershipCard({ person, featured = false }) {
         `}
       >
 
-        <img
+        <MemberImage
           src={person.image}
           alt={person.name}
-          className="
-            h-full
-            w-full
-            object-cover
-            transition-transform
-            duration-500
-            group-hover:scale-[1.025]
-          "
         />
 
       </div>
 
       <div className="p-4">
 
-        <span className="text-[8px] font-black uppercase tracking-[0.22em] text-[#59C4F7]">
-          {person.role}
-        </span>
+        <RoleBadge role={person.role} legacy={!useEnhancedCard} />
 
         <h3
           className={`
@@ -390,6 +603,12 @@ function LeadershipCard({ person, featured = false }) {
           {person.name}
         </h3>
 
+        {useEnhancedCard && person.department && (
+          <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">
+            {person.department}
+          </p>
+        )}
+
       </div>
 
     </motion.article>
@@ -401,7 +620,7 @@ function LeadershipCard({ person, featured = false }) {
    DOMAIN TEAM
 ============================================================= */
 
-function DomainTeam({ domain, index }) {
+function DomainTeam({ domain, index, useEnhancedCard = false }) {
   const people = [
     ...(domain.leads || []),
     ...(domain.coLeads || []),
@@ -457,6 +676,8 @@ function DomainTeam({ domain, index }) {
           <DomainPerson
             key={person.id || personIndex}
             person={person}
+            domainName={domain.domain}
+            useEnhancedCard={useEnhancedCard}
           />
         ))}
       </div>
@@ -469,7 +690,7 @@ function DomainTeam({ domain, index }) {
    DOMAIN PERSON
 ============================================================= */
 
-function DomainPerson({ person }) {
+function DomainPerson({ person, domainName, useEnhancedCard = false }) {
   return (
     <motion.div
       whileHover={{ y: -2 }}
@@ -492,17 +713,9 @@ function DomainPerson({ person }) {
 
       <div className="aspect-square overflow-hidden bg-[#07111D]">
 
-        <img
+        <MemberImage
           src={person.image}
           alt={person.name}
-          className="
-            h-full
-            w-full
-            object-cover
-            transition-transform
-            duration-500
-            group-hover:scale-[1.025]
-          "
         />
 
       </div>
@@ -512,25 +725,26 @@ function DomainPerson({ person }) {
 
       <div className="pt-3">
 
-        <span
+        <RoleBadge
+          role={person.role}
+          legacy={!useEnhancedCard}
+          isDomain
+        />
+
+        <h4
           className={`
-            text-[7px]
-            font-black
-            uppercase
-            tracking-[0.2em]
-            ${
-              person.role === "Lead"
-                ? "text-[#59C4F7]"
-                : "text-white/25"
-            }
+            mt-1.5 text-xs font-bold tracking-[-0.01em] text-white/85 md:text-sm
+            ${useEnhancedCard ? "break-words leading-snug" : "truncate text-white/75"}
           `}
         >
-          {person.role}
-        </span>
-
-        <h4 className="mt-1 truncate text-xs font-bold tracking-[-0.01em] text-white/75 md:text-sm">
           {person.name}
         </h4>
+
+        {useEnhancedCard && (person.department || domainName) && (
+          <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-white/45">
+            {person.department || domainName}
+          </p>
+        )}
 
       </div>
 
