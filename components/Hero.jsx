@@ -522,7 +522,7 @@ export default function Hero() {
               </a>
 
               <a
-                href="https://forms.cloud.microsoft/r/snHRKeQ0jj"
+                href="https://forms.cloud.microsoft/r/BJpwGryDM9"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="
